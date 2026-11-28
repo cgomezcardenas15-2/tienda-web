@@ -73,8 +73,12 @@ export default function Hero() {
           <div className="pointer-events-none absolute h-[380px] w-[380px] rounded-full bg-[#82f000]/10 blur-[100px]" />
 
           <img
-            src="/hero-products.png"
+            src="/hero-products.webp"
             alt="Productos disponibles en NOVA"
+            width={900}
+            height={1350}
+            loading="eager"
+            decoding="async"
             className="relative z-10 w-full max-w-[590px] object-contain drop-shadow-[0_35px_65px_rgba(0,0,0,0.65)]"
           />
         </div>

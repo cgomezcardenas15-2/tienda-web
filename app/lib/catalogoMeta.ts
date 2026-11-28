@@ -95,7 +95,8 @@ function disponibilidad(controlaStock: boolean, stock: number): FilaCatalogoMeta
 }
 
 function enlaceProducto(id: string) {
-  return `${DOMINIO_PUBLICO}/buscar?q=${encodeURIComponent(id)}`;
+  const parametros = new URLSearchParams({ q: id, vista: id });
+  return `${DOMINIO_PUBLICO}/buscar?${parametros.toString()}`;
 }
 
 function celdaCsv(valor: string) {

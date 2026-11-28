@@ -15,7 +15,7 @@ export default function LegalPage({ eyebrow, title, intro, sections }: {
       <header className="border-b border-white/10 bg-[#050705]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
           <Link href="/" className="flex items-center gap-3" aria-label="Volver al inicio de NOVA">
-            <img src="/nova-symbol.png" alt="" className="h-9 w-9 object-contain" />
+            <img src="/nova-symbol.webp" alt="" width={160} height={160} decoding="async" className="h-9 w-9 object-contain" />
             <span className="font-black tracking-[0.22em]">NOVA</span>
           </Link>
           <Link href="/" className="text-sm font-semibold text-[#82f000] hover:text-[#9cff35]">← Volver a la tienda</Link>

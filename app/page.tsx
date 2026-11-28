@@ -4,6 +4,7 @@ import Categories from "./components/Categories";
 import Products from "./components/Products";
 import Footer from "./components/Footer";
 import LoQuieroPromo from "./components/LoQuieroPromo";
+import Benefits from "./components/Benefits";
 
 type HomeProps = {
   searchParams: Promise<{
@@ -21,7 +22,12 @@ export default async function Home({ searchParams }: HomeProps) {
       <Hero />
       <Categories />
       <LoQuieroPromo />
-      <Products key={mostrarOfertas ? "ofertas" : "destacados"} ofertas={mostrarOfertas} />
+      <Products
+        key={mostrarOfertas ? "ofertas" : "catalogo-completo"}
+        ofertas={mostrarOfertas}
+        todos={!mostrarOfertas}
+      />
+      <Benefits />
       <Footer />
     </>
   );

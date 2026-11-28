@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { CATEGORIAS_PREDETERMINADAS, type CategoriaProducto } from "../lib/categoriasProducto";
 import { COOKIE_PREFERENCES_OPEN_EVENT } from "../lib/cookieConsent";
+import { IDENTIDAD_COMERCIAL } from "../lib/identidadComercial";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -23,8 +24,12 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <img
-                src="/nova-symbol.png"
+                src="/nova-symbol.webp"
                 alt="Símbolo de NOVA"
+                width={160}
+                height={160}
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 object-contain"
               />
 
@@ -60,6 +65,9 @@ export default function Footer() {
               <Link href="/carrito" className="transition hover:text-[#82f000]">
                 Mi carrito
               </Link>
+              <Link href="/consultar-pedido" className="transition hover:text-[#82f000]">
+                Consultar mi pedido
+              </Link>
               <Link href="/lo-quiero" className="font-semibold text-[#82f000] transition hover:text-[#a3ff3d]">
                 Lo quiero
               </Link>
@@ -80,6 +88,12 @@ export default function Footer() {
               <Link href="/cookies" className="transition hover:text-[#82f000]">
                 Política de cookies
               </Link>
+              <a href={`mailto:${IDENTIDAD_COMERCIAL.correo}`} className="transition hover:text-[#82f000]">
+                {IDENTIDAD_COMERCIAL.correo}
+              </a>
+              <a href="https://wa.me/573105238430" target="_blank" rel="noreferrer" className="transition hover:text-[#82f000]">
+                WhatsApp {IDENTIDAD_COMERCIAL.whatsapp} ↗
+              </a>
               <a href="https://www.sic.gov.co/" target="_blank" rel="noreferrer" className="transition hover:text-[#82f000]">
                 Protección al consumidor ↗
               </a>

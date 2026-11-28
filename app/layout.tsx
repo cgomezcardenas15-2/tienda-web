@@ -39,11 +39,20 @@ export const metadata: Metadata = {
     siteName: "Señor Nova",
     title: "Señor Nova | Tienda online en Cali",
     description: "Productos para el hogar, piñatería, cacharrería y motos en Cali, Colombia.",
+    images: [
+      {
+        url: "/hero-products.webp",
+        width: 900,
+        height: 1350,
+        alt: "Productos disponibles en Señor Nova",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Señor Nova | Tienda online en Cali",
     description: "Productos para el hogar, piñatería, cacharrería y motos en Cali, Colombia.",
+    images: ["/hero-products.webp"],
   },
   robots: { index: true, follow: true },
 };

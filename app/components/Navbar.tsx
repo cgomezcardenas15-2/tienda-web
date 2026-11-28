@@ -66,8 +66,12 @@ export default function Navbar() {
             aria-label="Ir al inicio de NOVA"
           >
             <img
-              src="/nova-symbol.png"
+              src="/nova-symbol.webp"
               alt="Símbolo de NOVA"
+              width={160}
+              height={160}
+              loading="eager"
+              decoding="async"
               className="h-10 w-10 object-contain sm:h-11 sm:w-11"
             />
 

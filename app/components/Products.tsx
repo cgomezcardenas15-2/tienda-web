@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useCart } from "../context/CartContext";
 import { nombreColorProducto } from "../lib/coloresProducto";
+import { COOKIE_CONSENT_EVENT } from "../lib/cookieConsent";
 import { trackMetaEvent } from "../lib/metaPixel";
 import { buildMetaViewContent } from "../lib/metaViewContent";
 import { supabase } from "../lib/supabase";
@@ -81,6 +82,13 @@ type ProductsProps = {
   subcategoriaNombre?: string;
   busqueda?: string;
   ofertas?: boolean;
+  todos?: boolean;
+  vista?: string;
+};
+
+type ResultadoCatalogoCompleto = {
+  ids: string[];
+  total: number;
 };
 
 const PRODUCTOS_POR_PAGINA = 50;
@@ -506,7 +514,15 @@ function obtenerEtiqueta(
 |--------------------------------------------------------------------------
 */
 
-export default function Products({ categoria, subcategoriaId, subcategoriaNombre, busqueda, ofertas = false }: ProductsProps) {
+export default function Products({
+  categoria,
+  subcategoriaId,
+  subcategoriaNombre,
+  busqueda,
+  ofertas = false,
+  todos = false,
+  vista,
+}: ProductsProps) {
   const [productoEnVista, setProductoEnVista] = useState<string | null>(null);
   const [imagenAmpliada, setImagenAmpliada] = useState<{
     url: string;
@@ -519,6 +535,7 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
     useState<ProductoSupabase[]>([]);
 
   const modoOfertas = Boolean(ofertas && !categoria && !busqueda);
+  const modoTodos = Boolean(todos && !modoOfertas && !categoria && !busqueda);
   const [paginaActual, setPaginaActual] = useState(1);
   const [totalProductos, setTotalProductos] = useState(0);
 
@@ -532,6 +549,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
     useState<Record<string, string>>({});
 
   const viewContentEnVista = useRef<Set<string>>(new Set());
+  const vistaAutomaticaProcesada = useRef<string | null>(null);
+  const [revisionConsentimiento, setRevisionConsentimiento] = useState(0);
 
   const [cargando, setCargando] =
     useState(true);
@@ -575,6 +594,22 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
           const resultados = (coincidencias ?? []) as ResultadoBusqueda[];
           idsOrdenados = resultados.map((item) => item.producto_id);
           total = Number(resultados[0]?.total_count ?? 0);
+        } else if (modoTodos) {
+          const parametros = new URLSearchParams({
+            desde: String(desde),
+            limite: String(PRODUCTOS_POR_PAGINA),
+          });
+          const respuesta = await fetch(`/api/catalogo-publico?${parametros.toString()}`, {
+            cache: "no-store",
+          });
+
+          if (!respuesta.ok) {
+            throw new Error("No fue posible consultar el catálogo completo.");
+          }
+
+          const resultado = (await respuesta.json()) as ResultadoCatalogoCompleto;
+          idsOrdenados = Array.isArray(resultado.ids) ? resultado.ids : [];
+          total = Number(resultado.total ?? 0);
         } else {
           const consultaCatalogo = subcategoriaId
             ? supabase.rpc("listar_productos_publicos_v2", {
@@ -673,7 +708,7 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
     return () => {
       componenteActivo = false;
     };
-  }, [categoria, subcategoriaId, busqueda, modoOfertas, paginaActual]);
+  }, [categoria, subcategoriaId, busqueda, modoOfertas, modoTodos, paginaActual]);
 
   const totalPaginas = Math.max(
     1,
@@ -732,6 +767,84 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
   const controlaStockVista = productoVista
     ? varianteVista?.controla_stock ?? productoVista.controla_stock
     : false;
+
+  useEffect(() => {
+    const reintentarMedicion = () => {
+      setRevisionConsentimiento((revision) => revision + 1);
+    };
+
+    window.addEventListener(COOKIE_CONSENT_EVENT, reintentarMedicion);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, reintentarMedicion);
+  }, []);
+
+  useEffect(() => {
+    if (!productoVista) return;
+
+    const evento = buildMetaViewContent({
+      producto: productoVista,
+      variante: varianteVista,
+      tieneVariantes: opcionesVista.length > 0,
+    });
+
+    if (!evento || viewContentEnVista.current.has(evento.eventKey)) return;
+
+    const aceptado = trackMetaEvent(
+      "ViewContent",
+      evento.parameters,
+      undefined,
+      {
+        onDropped: () => viewContentEnVista.current.delete(evento.eventKey),
+      }
+    );
+
+    if (aceptado) viewContentEnVista.current.add(evento.eventKey);
+  }, [productoVista, varianteVista, opcionesVista.length, revisionConsentimiento]);
+
+  useEffect(() => {
+    vistaAutomaticaProcesada.current = null;
+  }, [vista]);
+
+  useEffect(() => {
+    const objetivo = vista?.trim();
+    if (!objetivo || cargando || vistaAutomaticaProcesada.current === objetivo) return;
+
+    const claveObjetivo = objetivo.toLocaleLowerCase("es-CO");
+    const opciones = Object.values(variantes).flat();
+    const varianteObjetivo = opciones.find(
+      (opcion) =>
+        opcion.id.toLocaleLowerCase("es-CO") === claveObjetivo ||
+        opcion.sku.trim().toLocaleLowerCase("es-CO") === claveObjetivo
+    );
+    const productoObjetivo = varianteObjetivo
+      ? productos.find((producto) => producto.id === varianteObjetivo.producto_id)
+      : productos.find((producto) =>
+          [producto.id, producto.sku ?? "", producto.slug]
+            .map((valor) => valor.trim().toLocaleLowerCase("es-CO"))
+            .includes(claveObjetivo)
+        );
+
+    vistaAutomaticaProcesada.current = objetivo;
+    if (!productoObjetivo) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      viewContentEnVista.current = new Set();
+      if (varianteObjetivo) {
+        setVarianteSeleccionada((actual) => ({
+          ...actual,
+          [productoObjetivo.id]: varianteObjetivo.id,
+        }));
+        if (varianteObjetivo.color) {
+          setColorSeleccionado((actual) => ({
+            ...actual,
+            [productoObjetivo.id]: claveColorOpcion(varianteObjetivo.color),
+          }));
+        }
+      }
+      setProductoEnVista(productoObjetivo.id);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [vista, cargando, productos, variantes]);
 
   useEffect(() => {
     if (!imagenAmpliada && !productoEnVista) return;
@@ -861,39 +974,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
     });
   }
 
-  function registrarViewContent(
-    producto: ProductoSupabase,
-    variante: VarianteProducto | undefined
-  ) {
-    const evento = buildMetaViewContent({
-      producto,
-      variante,
-      tieneVariantes: (variantes[producto.id]?.length ?? 0) > 0,
-    });
-
-    const sesionDeVista = viewContentEnVista.current;
-
-    if (!evento || sesionDeVista.has(evento.eventKey)) return;
-
-    const aceptado = trackMetaEvent(
-      "ViewContent",
-      evento.parameters,
-      undefined,
-      {
-        onDropped: () => sesionDeVista.delete(evento.eventKey),
-      }
-    );
-
-    if (aceptado) sesionDeVista.add(evento.eventKey);
-  }
-
-  function abrirVistaRapida(
-    producto: ProductoSupabase,
-    variante: VarianteProducto | undefined
-  ) {
+  function abrirVistaRapida(producto: ProductoSupabase) {
     viewContentEnVista.current = new Set();
-    registrarViewContent(producto, variante);
-
     setProductoEnVista(producto.id);
   }
 
@@ -953,7 +1035,6 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
         [producto.id]: claveColorOpcion(variante.color),
       }));
     }
-    registrarViewContent(producto, variante);
   }
 
   function abrirImagenAmpliada(url: string, nombre: string) {
@@ -991,6 +1072,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                 ? `Categoría ${categoria}`
                 : modoOfertas
                   ? "Precios especiales"
+                  : modoTodos
+                    ? "Catálogo completo"
                   : "Lo que más se mueve"}
             </span>
 
@@ -1003,6 +1086,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                 ? `Productos de ${categoria}`
                 : modoOfertas
                   ? "Ofertas"
+                  : modoTodos
+                    ? "Todos los productos"
                   : "Productos destacados"}
             </h2>
 
@@ -1015,6 +1100,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                 ? `Explora todos los productos disponibles de ${categoria}.`
                 : modoOfertas
                 ? "Aquí aparecen únicamente los productos marcados como oferta."
+                : modoTodos
+                ? "Explora todos los productos activos de NOVA y encuentra el indicado para ti."
                 : "Productos útiles, accesibles y pensados para resolver necesidades del día a día."}
             </p>
           </div>
@@ -1069,6 +1156,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                   ? `Todavía no hay productos disponibles en ${categoria}.`
                   : modoOfertas
                   ? "Todavía no hay ofertas disponibles."
+                  : modoTodos
+                  ? "Todavía no hay productos activos disponibles."
                   : "Todavía no hay productos disponibles."}
               </p>
 
@@ -1081,6 +1170,8 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                   ? "Los productos visibles de esta categoría aparecerán aquí automáticamente."
                   : modoOfertas
                   ? "Cuando marques un producto como oferta, aparecerá aquí automáticamente."
+                  : modoTodos
+                  ? "Los productos activos aparecerán aquí automáticamente."
                   : "Cuando marques un producto como destacado, aparecerá aquí automáticamente."}
               </p>
             </div>
@@ -1127,7 +1218,7 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                       onClick={(evento) => {
                         const objetivo = evento.target as HTMLElement;
                         if (objetivo.closest("button, a, input, select, textarea")) return;
-                        abrirVistaRapida(producto, variante);
+                        abrirVistaRapida(producto);
                       }}
                       onKeyDown={(evento) => {
                         if (
@@ -1137,7 +1228,7 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                           return;
                         }
                         evento.preventDefault();
-                        abrirVistaRapida(producto, variante);
+                        abrirVistaRapida(producto);
                       }}
                       className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-[#82f000]/45 hover:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-[#82f000]/70"
                     >
@@ -1170,13 +1261,15 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                             <img
                               src={imagenVisible}
                               alt={producto.nombre}
+                              loading="lazy"
+                              decoding="async"
                               className="h-full w-full object-contain p-6 transition duration-300 group-hover:scale-[1.03]"
                             />
                             <button
                               type="button"
                               onClick={(evento) => {
                                 evento.stopPropagation();
-                                abrirVistaRapida(producto, variante);
+                                abrirVistaRapida(producto);
                               }}
                               aria-label={`Abrir vista rápida de ${producto.nombre}`}
                               title="Vista rápida"
@@ -1426,6 +1519,7 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                     <img
                       src={imagenVista}
                       alt={productoVista.nombre}
+                      decoding="async"
                       className="max-h-[330px] w-full object-contain transition duration-300 group-hover/imagen:scale-[1.03]"
                     />
                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 text-xs font-bold text-white/80 opacity-0 transition group-hover/imagen:opacity-100 group-focus-visible/imagen:opacity-100">
@@ -1551,6 +1645,12 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
                       ? `Elige ${nombreSelectorOpcion(tieneColoresVista, tieneTallasVista)}`
                       : "Agregar al carrito"}
                 </button>
+
+                <div className="mt-4 grid gap-2 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-xs leading-5 text-white/55">
+                  <p><span className="font-bold text-white/80">Pago seguro:</span> Wompi con tarjeta, PSE y medios disponibles.</p>
+                  <p><span className="font-bold text-white/80">Entrega:</span> el domicilio o transporte se paga al recibir y no está incluido en el precio.</p>
+                  <p><span className="font-bold text-white/80">En Cali:</span> también puedes pagar los productos en efectivo contraentrega.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1571,6 +1671,7 @@ export default function Products({ categoria, subcategoriaId, subcategoriaNombre
               <img
                 src={imagenAmpliada.url}
                 alt={imagenAmpliada.nombre}
+                decoding="async"
                 className="max-h-[82vh] max-w-full object-contain"
               />
               <button

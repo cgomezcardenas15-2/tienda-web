@@ -5,6 +5,7 @@ import Products from "../components/Products";
 type SearchPageProps = {
   searchParams: Promise<{
     q?: string;
+    vista?: string;
   }>;
 };
 
@@ -13,6 +14,7 @@ export default async function SearchPage({
 }: SearchPageProps) {
   const params = await searchParams;
   const query = params.q?.trim() || "";
+  const vista = params.vista?.trim() || undefined;
 
   const titulo = query
     ? 'Resultados para "' + query + '"'
@@ -41,7 +43,7 @@ export default async function SearchPage({
             </p>
           </div>
         </section>
-        {query ? <Products key={query} busqueda={query} /> : null}
+        {query ? <Products key={`${query}:${vista ?? ""}`} busqueda={query} vista={vista} /> : null}
       </main>
 
       <Footer />
