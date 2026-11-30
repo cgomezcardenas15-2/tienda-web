@@ -23,9 +23,8 @@ export default async function Home({ searchParams }: HomeProps) {
       <Categories />
       <LoQuieroPromo />
       <Products
-        key={mostrarOfertas ? "ofertas" : "catalogo-completo"}
+        key={mostrarOfertas ? "ofertas" : "destacados"}
         ofertas={mostrarOfertas}
-        todos={!mostrarOfertas}
       />
       <Benefits />
       <Footer />
