@@ -1,134 +1,91 @@
+const WHATSAPP_NOVA =
+  "https://wa.me/573105238430?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20NOVA%20y%20necesito%20ayuda%20con%20una%20compra.";
+
+const beneficios = [
+  {
+    titulo: "Pago en línea seguro",
+    descripcion:
+      "Paga tus productos con Wompi usando los medios disponibles en la plataforma.",
+    icono: "✓",
+  },
+  {
+    titulo: "El envío se paga al recibir",
+    descripcion:
+      "El domicilio o transporte no está incluido en el precio del producto y se paga cuando llegue tu pedido.",
+    icono: "→",
+  },
+  {
+    titulo: "Contraentrega en Cali",
+    descripcion:
+      "Si tu pedido se entrega en Cali, también puedes pagar los productos en efectivo al recibirlos.",
+    icono: "$",
+  },
+];
+
 export default function Benefits() {
-  const beneficios = [
-    {
-      numero: "01",
-      titulo: "Compra segura",
-      descripcion:
-        "Queremos que compres con tranquilidad. Información clara, procesos simples y acompañamiento cuando lo necesites.",
-      icono: "✓",
-    },
-    {
-      numero: "02",
-      titulo: "Envíos confiables",
-      descripcion:
-        "Conoce el estado de tu pedido y recibe información clara durante todo el proceso de entrega.",
-      icono: "→",
-    },
-    {
-      numero: "03",
-      titulo: "Guía NOVA",
-      descripcion:
-        "Si no sabes qué elegir o cómo continuar tu compra, una persona podrá acompañarte paso a paso.",
-      icono: "◇",
-      destacado: true,
-    },
-    {
-      numero: "04",
-      titulo: "Atención y respaldo",
-      descripcion:
-        "Queremos que siempre sepas dónde acudir si tienes una pregunta antes, durante o después de comprar.",
-      icono: "+",
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden bg-[#0b0d0b] px-4 py-12 text-white sm:px-6 sm:py-16 lg:py-24">
-      {/* Luces ambientales */}
-      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#82f000]/5 blur-[150px]" />
-
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#82f000]/5 blur-[150px]" />
-
-      <div className="relative mx-auto max-w-7xl">
-        {/* Encabezado */}
-        <div className="grid gap-8 border-b border-white/[0.08] pb-12 lg:grid-cols-2 lg:items-end">
+    <section
+      aria-labelledby="compra-clara-titulo"
+      className="border-y border-white/[0.08] bg-[#0b0d0b] px-4 py-10 text-white sm:px-6 sm:py-12"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <div>
-            <span className="text-sm font-bold uppercase tracking-[0.22em] text-[#82f000]">
-              La experiencia NOVA
-            </span>
-
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Comprar debería sentirse
-              <span className="text-[#82f000]"> sencillo.</span>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#82f000]">
+              Antes de comprar
+            </p>
+            <h2
+              id="compra-clara-titulo"
+              className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Precios y entrega sin sorpresas
             </h2>
           </div>
 
-          <p className="max-w-xl text-sm leading-7 text-white/45 sm:text-base lg:justify-self-end">
-            Diseñamos NOVA para que encuentres lo que necesitas sin
-            complicaciones y tengas ayuda disponible cuando realmente la
-            necesites.
+          <p className="max-w-lg text-sm leading-6 text-white/65 sm:text-right">
+            Revisa cómo puedes pagar y qué debes tener en cuenta para recibir tu pedido.
           </p>
         </div>
 
-        {/* Beneficios */}
-        <div className="grid border-b border-white/[0.08] md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3 md:gap-px">
           {beneficios.map((beneficio) => (
             <article
-              key={beneficio.numero}
-              className={`group relative min-h-[290px] border-white/[0.08] px-6 py-8 transition duration-300 md:border-r lg:px-7 ${
-                beneficio.destacado
-                  ? "bg-[#82f000]/[0.055]"
-                  : "hover:bg-white/[0.025]"
-              }`}
+              key={beneficio.titulo}
+              className="flex gap-4 border-b border-white/10 bg-[#111411] p-5 last:border-b-0 md:border-b-0"
             >
-              {/* Número */}
-              <span className="text-xs font-semibold tracking-[0.18em] text-white/25">
-                {beneficio.numero}
-              </span>
-
-              {/* Icono */}
-              <div
-                className={`mt-10 flex h-12 w-12 items-center justify-center rounded-full border text-lg font-semibold transition ${
-                  beneficio.destacado
-                    ? "border-[#82f000]/50 bg-[#82f000]/15 text-[#82f000]"
-                    : "border-white/10 bg-white/[0.035] text-white/60 group-hover:border-[#82f000]/40 group-hover:text-[#82f000]"
-                }`}
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#82f000]/35 bg-[#82f000]/10 text-sm font-black text-[#9cff35]"
               >
                 {beneficio.icono}
+              </span>
+
+              <div>
+                <h3 className="font-semibold text-white">{beneficio.titulo}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-white/65">
+                  {beneficio.descripcion}
+                </p>
               </div>
-
-              <h3 className="mt-7 text-xl font-semibold text-white">
-                {beneficio.titulo}
-              </h3>
-
-              <p className="mt-3 text-sm leading-6 text-white/40">
-                {beneficio.descripcion}
-              </p>
             </article>
           ))}
         </div>
 
-        {/* Guía NOVA */}
-        <div className="mt-12 overflow-hidden rounded-3xl border border-[#82f000]/20 bg-gradient-to-r from-[#101410] via-[#111611] to-[#0b0d0b]">
-          <div className="grid items-center gap-8 px-7 py-9 lg:grid-cols-[1fr_auto] lg:px-10">
-            <div className="flex items-start gap-5">
-              <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#82f000]/30 bg-[#82f000]/10 text-2xl font-bold text-[#82f000] sm:flex">
-                N
-              </div>
-
-              <div>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#82f000]">
-                  Guía NOVA
-                </span>
-
-                <h3 className="mt-2 text-2xl font-semibold">
-                  ¿Prefieres que te acompañemos?
-                </h3>
-
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/45">
-                  Si es tu primera compra o simplemente tienes una duda, podrás
-                  recibir orientación para continuar con tranquilidad.
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="group flex w-fit items-center gap-3 rounded-xl bg-[#82f000] px-6 py-3.5 text-sm font-bold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-[#9cff35]"
-            >
-              Hablar con un Guía
-              <span className="transition group-hover:translate-x-1">→</span>
-            </button>
+        <div className="mt-5 flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.025] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-white">¿Necesitas confirmar algo antes de pedir?</p>
+            <p className="mt-1 text-sm text-white/60">
+              Escríbenos y una persona de NOVA te orientará.
+            </p>
           </div>
+
+          <a
+            href={WHATSAPP_NOVA}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-[#82f000]/55 px-5 py-2.5 text-sm font-bold text-[#9cff35] transition hover:bg-[#82f000] hover:text-black focus:outline-none focus:ring-2 focus:ring-[#82f000]/60 sm:w-auto"
+          >
+            Hablar por WhatsApp
+          </a>
         </div>
       </div>
     </section>

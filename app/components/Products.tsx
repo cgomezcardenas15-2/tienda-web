@@ -84,6 +84,7 @@ type ProductsProps = {
   ofertas?: boolean;
   todos?: boolean;
   vista?: string;
+  inicio?: boolean;
 };
 
 type ResultadoCatalogoCompleto = {
@@ -522,6 +523,7 @@ export default function Products({
   ofertas = false,
   todos = false,
   vista,
+  inicio = false,
 }: ProductsProps) {
   const [productoEnVista, setProductoEnVista] = useState<string | null>(null);
   const [imagenAmpliada, setImagenAmpliada] = useState<{
@@ -536,6 +538,7 @@ export default function Products({
 
   const modoOfertas = Boolean(ofertas && !categoria && !busqueda);
   const modoTodos = Boolean(todos && !modoOfertas && !categoria && !busqueda);
+  const productosPorPagina = inicio ? 8 : PRODUCTOS_POR_PAGINA;
   const [paginaActual, setPaginaActual] = useState(1);
   const [totalProductos, setTotalProductos] = useState(0);
 
@@ -574,7 +577,7 @@ export default function Products({
       setErrorProductos("");
 
       try {
-        const desde = (paginaActual - 1) * PRODUCTOS_POR_PAGINA;
+        const desde = inicio ? 0 : (paginaActual - 1) * productosPorPagina;
         let productosPagina: ProductoSupabase[] = [];
         let total = 0;
         let idsOrdenados: string[] = [];
@@ -585,7 +588,7 @@ export default function Products({
             {
               p_consulta: busqueda,
               p_desde: desde,
-              p_limite: PRODUCTOS_POR_PAGINA,
+              p_limite: productosPorPagina,
             }
           );
 
@@ -597,7 +600,7 @@ export default function Products({
         } else if (modoTodos) {
           const parametros = new URLSearchParams({
             desde: String(desde),
-            limite: String(PRODUCTOS_POR_PAGINA),
+            limite: String(productosPorPagina),
           });
           const respuesta = await fetch(`/api/catalogo-publico?${parametros.toString()}`, {
             cache: "no-store",
@@ -617,13 +620,13 @@ export default function Products({
               p_subcategoria_id: subcategoriaId,
               p_modo: "categoria",
               p_desde: desde,
-              p_limite: PRODUCTOS_POR_PAGINA,
+              p_limite: productosPorPagina,
             })
             : supabase.rpc("listar_productos_publicos", {
               p_categoria: categoria ?? null,
               p_modo: categoria ? "categoria" : modoOfertas ? "ofertas" : "destacados",
               p_desde: desde,
-              p_limite: PRODUCTOS_POR_PAGINA,
+              p_limite: productosPorPagina,
             });
           const { data: coincidencias, error: errorCatalogo } = await consultaCatalogo;
 
@@ -708,14 +711,14 @@ export default function Products({
     return () => {
       componenteActivo = false;
     };
-  }, [categoria, subcategoriaId, busqueda, modoOfertas, modoTodos, paginaActual]);
+  }, [categoria, subcategoriaId, busqueda, modoOfertas, modoTodos, paginaActual, inicio, productosPorPagina]);
 
   const totalPaginas = Math.max(
     1,
-    Math.ceil(totalProductos / PRODUCTOS_POR_PAGINA)
+    inicio ? 1 : Math.ceil(totalProductos / productosPorPagina)
   );
   const paginaMostrada = Math.min(paginaActual, totalPaginas);
-  const indiceInicial = (paginaMostrada - 1) * PRODUCTOS_POR_PAGINA;
+  const indiceInicial = inicio ? 0 : (paginaMostrada - 1) * productosPorPagina;
   const inicioBotones = Math.max(
     1,
     Math.min(paginaMostrada - 2, totalPaginas - 4)
@@ -1419,14 +1422,14 @@ export default function Products({
                 })}
               </div>
 
-              {totalPaginas > 1 && (
+              {!inicio && totalPaginas > 1 && (
                 <div className="mt-10 flex flex-col items-center justify-between gap-5 rounded-2xl border border-white/10 bg-white/[0.025] px-4 py-5 sm:flex-row sm:px-6">
                   <p className="text-center text-sm text-white/50 sm:text-left">
                     Mostrando{" "}
                     <strong className="text-white/80">
                       {indiceInicial + 1}–
                       {Math.min(
-                        indiceInicial + PRODUCTOS_POR_PAGINA,
+                        indiceInicial + productosPorPagina,
                       totalProductos
                       )}
                     </strong>{" "}

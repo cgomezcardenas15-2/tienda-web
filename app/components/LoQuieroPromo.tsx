@@ -2,36 +2,30 @@ import Link from "next/link";
 
 export default function LoQuieroPromo() {
   return (
-    <section className="relative overflow-hidden border-y border-[#82f000]/15 bg-[#090d09] px-5 py-16 text-white lg:px-8 lg:py-20">
-      <div className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[#82f000]/10 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-20 top-0 text-[220px] font-black leading-none text-white/[0.025] sm:text-[300px]">
-        ?
-      </div>
+    <section className="bg-[#080a08] px-4 py-8 text-white sm:px-6 sm:py-10">
+      <div className="mx-auto grid max-w-7xl gap-6 rounded-2xl border border-white/10 bg-[#111411] px-5 py-6 sm:px-7 sm:py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:px-9">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#82f000]">
+            Tú propones
+          </p>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_auto]">
-        <div>
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-[#82f000]/35 bg-[#82f000]/10 px-3 py-1 text-xs font-black uppercase tracking-[0.2em] text-[#82f000]">
-              Tú propones
-            </span>
-            <span className="h-px w-12 bg-[#82f000]/40" />
-          </div>
-
-          <h2 className="mt-6 max-w-4xl text-4xl font-black leading-[0.98] tracking-tight sm:text-6xl">
-            ¿Lo quieres? <span className="text-[#82f000]">Pídelo</span> y NOVA lo trae.
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+            ¿No encontraste lo que buscabas?
           </h2>
 
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/55 sm:text-lg">
-            Cuéntanos qué producto necesitas. Tu interés nos ayuda a elegir las próximas novedades para personas y negocios.
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65 sm:text-base">
+            Dinos qué producto necesitas. Revisamos tu solicitud y te avisamos si podemos conseguirlo.
           </p>
         </div>
 
         <Link
           href="/lo-quiero"
-          className="group inline-flex min-w-52 cursor-pointer items-center justify-center gap-3 rounded-2xl bg-[#82f000] px-7 py-4 font-black text-black shadow-[0_18px_50px_rgba(130,240,0,0.18)] transition hover:-translate-y-1 hover:bg-[#9cff35]"
+          className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#82f000] px-6 py-3 text-sm font-black text-black transition hover:bg-[#9cff35] focus:outline-none focus:ring-2 focus:ring-[#82f000]/60 focus:ring-offset-2 focus:ring-offset-[#111411] lg:w-auto"
         >
-          LO QUIERO
-          <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span>
+          Solicitar un producto
+          <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
+            →
+          </span>
         </Link>
       </div>
     </section>

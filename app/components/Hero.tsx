@@ -1,114 +1,89 @@
+import Image from "next/image";
+
+const datosCompra = [
+  {
+    titulo: "Pago en línea seguro",
+    texto: "Tarjeta, PSE y medios disponibles a través de Wompi.",
+  },
+  {
+    titulo: "Envío pagado al recibir",
+    texto: "El costo de la entrega no está incluido en el producto.",
+  },
+  {
+    titulo: "Contraentrega en Cali",
+    texto: "Puedes pagar los productos en efectivo cuando los recibas.",
+  },
+];
+
 export default function Hero() {
-  const beneficios = [
-    {
-      titulo: "Compra segura",
-      texto: "Protegemos tu compra de principio a fin.",
-      icono: "✓",
-    },
-    {
-      titulo: "Envíos confiables",
-      texto: "Información clara sobre tu entrega.",
-      icono: "✓",
-    },
-    {
-      titulo: "Guía NOVA",
-      texto: "Te acompañamos si necesitas ayuda.",
-      icono: "◇",
-    },
-    {
-      titulo: "Atención y respaldo",
-      texto: "Siempre sabrás con quién hablar.",
-      icono: "✓",
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden bg-[#080a08] text-white">
-      {/* Iluminación del fondo */}
-      <div className="pointer-events-none absolute -left-40 top-0 h-[430px] w-[430px] rounded-full bg-[#82f000]/10 blur-[150px]" />
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#080a08] text-white">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_75%_10%,rgba(130,240,0,0.11),transparent_55%)]" />
 
-      <div className="pointer-events-none absolute right-[-120px] top-0 h-[620px] w-[620px] rounded-full bg-[#82f000]/10 blur-[170px]" />
-
-      {/* Hero principal */}
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:min-h-[520px] sm:px-6 sm:py-12 lg:grid-cols-2 lg:px-10 lg:py-14">
-        {/* Contenido izquierdo */}
-        <div className="relative z-20 max-w-xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#82f000]/30 bg-[#82f000]/10 px-4 py-2 text-sm font-semibold text-[#9cff35]">
-            <span className="h-2 w-2 rounded-full bg-[#82f000] shadow-[0_0_12px_rgba(130,240,0,0.9)]" />
-            Una forma sencilla de comprar
-          </div>
-
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight min-[420px]:text-5xl sm:mt-7 sm:text-6xl lg:text-7xl">
-            Todo lo que
-            <br />
-            necesitas,
-            <br />
-            <span className="text-[#82f000]">en un solo lugar.</span>
-          </h1>
-
-          <p className="mt-7 max-w-lg text-base leading-7 text-white/60 sm:text-lg">
-            Miles de productos para cada momento, con una experiencia sencilla,
-            segura y acompañada.
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:min-h-[520px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-10 lg:py-14">
+        <div className="z-10 max-w-xl">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#82f000] sm:text-sm">
+            Señor Nova · tienda online
           </p>
 
-          <div className="mt-8 grid gap-3 min-[440px]:flex min-[440px]:flex-wrap sm:mt-9 sm:gap-4">
+          <h1 className="mt-4 text-[2.55rem] font-black leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.5rem]">
+            Para la casa, la moto y el día a día.
+          </h1>
+
+          <p className="mt-5 max-w-lg text-base leading-7 text-white/65 sm:text-lg">
+            Explora productos útiles, compara opciones y compra de forma clara,
+            sin vueltas innecesarias.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row sm:mt-8">
             <a
               href="#productos"
-              className="min-h-12 rounded-lg bg-[#82f000] px-7 py-3.5 text-center font-bold text-black shadow-[0_10px_35px_rgba(130,240,0,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#9cff35]"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#82f000] px-7 py-3.5 font-black text-black transition hover:-translate-y-0.5 hover:bg-[#9cff35]"
             >
-              Comprar ahora
+              Ver productos destacados
             </a>
 
             <a
               href="#categorias"
-              className="min-h-12 rounded-lg border border-white/20 bg-white/[0.02] px-7 py-3.5 text-center font-semibold text-white transition duration-300 hover:border-[#82f000] hover:text-[#82f000]"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-7 py-3.5 font-bold text-white transition hover:border-white/45 hover:bg-white/[0.04]"
             >
-              Ver categorías
+              Explorar categorías
             </a>
           </div>
         </div>
 
-        {/* Ilustración derecha */}
-        <div className="relative hidden min-h-[430px] items-center justify-center lg:flex">
-          <div className="pointer-events-none absolute h-[380px] w-[380px] rounded-full bg-[#82f000]/10 blur-[100px]" />
+        <div className="relative mx-auto w-full max-w-[650px]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#111411] shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:aspect-[16/10]">
+            <Image
+              src="/hero-products.webp"
+              alt="Selección de productos disponibles en Señor Nova"
+              fill
+              priority
+              sizes="(max-width: 1024px) 92vw, 56vw"
+              className="object-contain p-4 sm:p-6"
+            />
 
-          <img
-            src="/hero-products.webp"
-            alt="Productos disponibles en NOVA"
-            width={900}
-            height={1350}
-            loading="eager"
-            decoding="async"
-            className="relative z-10 w-full max-w-[590px] object-contain drop-shadow-[0_35px_65px_rgba(0,0,0,0.65)]"
-          />
+            <div className="absolute bottom-3 left-3 rounded-lg border border-white/10 bg-black/75 px-3 py-2 text-xs font-semibold text-white/80 backdrop-blur-sm sm:bottom-5 sm:left-5 sm:px-4 sm:py-2.5 sm:text-sm">
+              Productos para distintos momentos
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Franja de confianza */}
-      <div className="relative border-y border-white/[0.07] bg-white/[0.025]">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-white/[0.07] px-4 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:px-6 lg:grid-cols-4 lg:px-10">
-          {beneficios.map((beneficio) => (
-            <div
-              key={beneficio.titulo}
-              className="group flex min-h-[96px] items-center gap-4 px-2 py-4 transition hover:bg-white/[0.025] sm:min-h-[110px] sm:px-5 sm:py-5"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#82f000]/25 bg-[#82f000]/10 text-sm font-bold text-[#82f000] transition group-hover:border-[#82f000]/60 group-hover:bg-[#82f000]/15">
-                {beneficio.icono}
-              </div>
-
+      <div className="relative border-t border-white/[0.08] bg-[#0c0f0c]">
+        <div className="mx-auto grid max-w-7xl divide-y divide-white/[0.08] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-10">
+          {datosCompra.map((dato, indice) => (
+            <div key={dato.titulo} className="flex gap-3 py-4 sm:px-5 sm:py-5 first:sm:pl-0 last:sm:pr-0">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#82f000] text-xs font-black text-black">
+                {indice + 1}
+              </span>
               <div>
-                <h3 className="text-sm font-semibold text-white">
-                  {beneficio.titulo}
-                </h3>
-
-                <p className="mt-1 text-xs leading-5 text-white/40">
-                  {beneficio.texto}
-                </p>
+                <h2 className="text-sm font-bold text-white">{dato.titulo}</h2>
+                <p className="mt-1 text-xs leading-5 text-white/55">{dato.texto}</p>
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

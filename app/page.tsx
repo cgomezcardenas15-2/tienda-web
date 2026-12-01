@@ -21,11 +21,12 @@ export default async function Home({ searchParams }: HomeProps) {
       <Navbar />
       <Hero />
       <Categories />
-      <LoQuieroPromo />
       <Products
         key={mostrarOfertas ? "ofertas" : "destacados"}
         ofertas={mostrarOfertas}
+        inicio={!mostrarOfertas}
       />
+      <LoQuieroPromo />
       <Benefits />
       <Footer />
     </>
