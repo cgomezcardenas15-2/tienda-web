@@ -1,32 +1,27 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "../context/CartContext";
 import { supabase } from "../lib/supabase";
 import { CATEGORIAS_PREDETERMINADAS, type CategoriaProducto } from "../lib/categoriasProducto";
+import ProductSearch from "./ProductSearch";
 
 export default function Navbar() {
-  const router = useRouter();
   const pathname = usePathname();
   const esFlujoDePago =
     pathname.startsWith("/checkout") || pathname.startsWith("/pago/");
 
   const { cantidadTotal } = useCart();
 
-  const [searchDesktop, setSearchDesktop] = useState("");
-  const [searchMobile, setSearchMobile] = useState("");
   const [categorias, setCategorias] = useState<CategoriaProducto[]>([]);
-  const [sugerencias, setSugerencias] = useState<string[]>([]);
   const menuCategoriasRef = useRef<HTMLDivElement>(null);
   const categoriaActivaRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     supabase.from("categorias_producto").select("id,nombre,slug,descripcion,icono,activo,orden").order("orden")
       .then(({ data, error }) => setCategorias((error ? CATEGORIAS_PREDETERMINADAS : (data ?? [])) as CategoriaProducto[]));
-    supabase.from("productos").select("nombre").eq("activo", true).order("nombre").limit(200)
-      .then(({ data }) => setSugerencias([...new Set((data ?? []).map((producto) => String(producto.nombre).trim()).filter(Boolean))]));
   }, []);
 
   useEffect(() => {
@@ -39,21 +34,6 @@ export default function Navbar() {
       (menu.clientWidth - categoriaActiva.clientWidth) / 2;
     menu.scrollTo({ left: Math.max(0, izquierda), behavior: "smooth" });
   }, [pathname, categorias]);
-
-  function buscarProducto(
-    event: FormEvent<HTMLFormElement>,
-    termino: string
-  ) {
-    event.preventDefault();
-
-    const busqueda = termino.trim();
-
-    if (busqueda === "") {
-      return;
-    }
-
-    router.push("/buscar?q=" + encodeURIComponent(busqueda));
-  }
 
   return (
     <header className="relative z-50 border-b border-white/10 bg-[#070907]/95 text-white shadow-xl backdrop-blur md:sticky md:top-0">
@@ -87,36 +67,9 @@ export default function Navbar() {
           </Link>
 
           {/* Buscador escritorio */}
-          <form
-            onSubmit={(event) => buscarProducto(event, searchDesktop)}
-            className="hidden flex-1 md:flex"
-          >
-            <div className="mx-auto flex w-full max-w-2xl overflow-hidden rounded-xl border border-white/10 bg-white/[0.05] transition focus-within:border-lime-400/70 focus-within:bg-white/[0.07] focus-within:ring-2 focus-within:ring-lime-400/10">
-              <div className="flex items-center pl-4 text-zinc-500">
-                <SearchIcon />
-              </div>
-
-              <input
-                list="nova-sugerencias-productos"
-                type="search"
-                value={searchDesktop}
-                onChange={(event) => setSearchDesktop(event.target.value)}
-                placeholder="¿Qué necesitas encontrar hoy?"
-                aria-label="Buscar productos"
-                className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-sm text-white outline-none placeholder:text-zinc-500"
-              />
-
-              <button
-                type="submit"
-                className="m-1.5 cursor-pointer rounded-lg bg-lime-400 px-6 text-sm font-bold text-zinc-950 transition hover:bg-lime-300"
-              >
-                Buscar
-              </button>
-            </div>
-            <datalist id="nova-sugerencias-productos">
-              {sugerencias.map((nombre) => <option key={nombre} value={nombre} />)}
-            </datalist>
-          </form>
+          <div className="hidden flex-1 md:block">
+            <ProductSearch variant="desktop" />
+          </div>
 
           {/* Acciones */}
           <nav className="ml-auto flex items-center gap-1 sm:gap-2">
@@ -140,33 +93,9 @@ export default function Navbar() {
         </div>
 
         {/* Buscador móvil */}
-        <form
-          onSubmit={(event) => buscarProducto(event, searchMobile)}
-          className={esFlujoDePago ? "hidden" : "mt-3 md:hidden"}
-        >
-          <div className="flex overflow-hidden rounded-xl border border-white/10 bg-white/[0.05]">
-            <div className="flex items-center pl-4 text-zinc-500">
-              <SearchIcon />
-            </div>
-
-            <input
-              list="nova-sugerencias-productos"
-              type="search"
-              value={searchMobile}
-              onChange={(event) => setSearchMobile(event.target.value)}
-              placeholder="Buscar productos"
-              aria-label="Buscar productos"
-              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-white outline-none placeholder:text-zinc-500"
-            />
-
-            <button
-              type="submit"
-              className="m-1.5 min-h-10 cursor-pointer rounded-lg bg-lime-400 px-4 font-bold text-zinc-950"
-            >
-              Buscar
-            </button>
-          </div>
-        </form>
+        <div className={esFlujoDePago ? "hidden" : "mt-3 md:hidden"}>
+          <ProductSearch variant="mobile" />
+        </div>
 
         {/* Categorías */}
         <div ref={menuCategoriasRef} className={`${esFlujoDePago ? "hidden md:flex" : "flex"} -mx-4 mt-3 snap-x snap-mandatory items-center gap-2 overflow-x-auto border-t border-white/10 px-4 pb-1 pt-3 text-sm font-medium text-zinc-400 overscroll-x-contain [scrollbar-width:none] sm:mx-0 sm:mt-4 sm:px-0 [&::-webkit-scrollbar]:hidden`}>
@@ -199,22 +128,6 @@ export default function Navbar() {
         </div>
       </div>
     </header>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className="h-5 w-5"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </svg>
   );
 }
 
