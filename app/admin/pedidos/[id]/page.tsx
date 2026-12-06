@@ -57,16 +57,16 @@ export default async function PedidoDetallePage({ params }: { params: Promise<{ 
   }
 
   const catalogoPorId = new Map((catalogo || []).map((producto) => [String(producto.id), producto]));
-  const esContraentregaCali = pedido.metodo_pago === "contraentrega" && pedido.envio_zona === "CALI";
+  const esContraentrega = pedido.metodo_pago === "contraentrega";
   const esEntregaCali = pedido.envio_zona === "CALI";
   const costoEnvio = costoEnvioRemision(pedido);
   const envioPorPagar = esEnvioPorPagarRemision(pedido);
-  const usaEntregaLocalCali = esEntregaCali && (envioPorPagar || esContraentregaCali);
+  const usaEntregaLocalCali = esEntregaCali && (envioPorPagar || esContraentrega);
   const etiquetaTotal = envioPorPagar
-    ? esContraentregaCali && pedido.estado_pago !== "aprobado"
+    ? esContraentrega && pedido.estado_pago !== "aprobado"
       ? "Productos a cobrar en efectivo"
       : "Total cobrado por productos"
-    : esContraentregaCali && pedido.estado_pago !== "aprobado"
+    : esContraentrega && pedido.estado_pago !== "aprobado"
       ? "Total a cobrar en efectivo"
       : "Total cobrado";
 
@@ -89,7 +89,7 @@ export default async function PedidoDetallePage({ params }: { params: Promise<{ 
         <article className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6"><h2 className="font-black">Entrega</h2><dl className="mt-4 space-y-3 text-sm"><div><dt className="text-zinc-500">Destino</dt><dd className="mt-1">{pedido.entrega_ciudad}, {pedido.entrega_departamento}</dd></div><div><dt className="text-zinc-500">Dirección</dt><dd className="mt-1">{pedido.entrega_direccion}{pedido.entrega_complemento ? `, ${pedido.entrega_complemento}` : ""}</dd></div><div><dt className="text-zinc-500">Instrucciones</dt><dd className="mt-1">{pedido.entrega_instrucciones || "Sin instrucciones"}</dd></div></dl></article>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6"><div className="flex flex-wrap justify-between gap-4"><div><p className="text-sm text-zinc-500">Estado del pago</p><p className={`mt-1 font-black ${pedido.estado_pago === "vencido" ? "text-orange-300" : pedido.estado_pago === "aprobado" ? "text-lime-400" : "text-amber-300"}`}>{pedido.estado_pago === "vencido" ? "Pago vencido" : esContraentregaCali && pedido.estado_pago !== "aprobado" ? "Efectivo pendiente" : pedido.estado_pago}</p></div><div><p className="text-sm text-zinc-500">Estado del pedido</p><p className="mt-1 font-black">{pedido.estado_pedido}</p></div><div><p className="text-sm text-zinc-500">Método de pago</p><p className="mt-1 font-black">{esContraentregaCali ? "Efectivo contraentrega" : "Wompi"}</p></div></div></section>
+      <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6"><div className="flex flex-wrap justify-between gap-4"><div><p className="text-sm text-zinc-500">Estado del pago</p><p className={`mt-1 font-black ${pedido.estado_pago === "vencido" ? "text-orange-300" : pedido.estado_pago === "aprobado" ? "text-lime-400" : "text-amber-300"}`}>{pedido.estado_pago === "vencido" ? "Pago vencido" : esContraentrega && pedido.estado_pago !== "aprobado" ? "Efectivo pendiente" : pedido.estado_pago}</p></div><div><p className="text-sm text-zinc-500">Estado del pedido</p><p className="mt-1 font-black">{pedido.estado_pedido}</p></div><div><p className="text-sm text-zinc-500">Método de pago</p><p className="mt-1 font-black">{esContraentrega ? "Efectivo contraentrega" : "Wompi"}</p></div></div></section>
 
       <section className="mt-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
         <p className="text-xs font-black uppercase tracking-[0.2em] text-lime-400">Gestión del pedido</p>
@@ -102,7 +102,7 @@ export default async function PedidoDetallePage({ params }: { params: Promise<{ 
           <p className="text-xs font-black uppercase tracking-[0.2em] text-lime-400">Entrega local en Cali</p>
           <h2 className="mt-2 text-xl font-black">
             {envioPorPagar
-              ? esContraentregaCali
+              ? esContraentrega
                 ? "Domiciliario NOVA · cobro de productos y domicilio"
                 : "Domiciliario NOVA · domicilio por cobrar"
               : "Domiciliario NOVA · entrega local"}
@@ -110,7 +110,7 @@ export default async function PedidoDetallePage({ params }: { params: Promise<{ 
           <p className="mt-2 text-sm leading-6 text-zinc-300">
             Este pedido no necesita guía de transportadora. Cuando salga, márcalo como <strong>en reparto</strong>.
             {envioPorPagar
-              ? esContraentregaCali
+              ? esContraentrega
                 ? " Al entregar, cobra el total de los productos y el domicilio como valores separados."
                 : " La mercancía se paga por Wompi; al entregar, cobra únicamente el domicilio confirmado."
               : " Al finalizar, confirma la entrega."}
@@ -176,7 +176,7 @@ export default async function PedidoDetallePage({ params }: { params: Promise<{ 
         </dl>
         {envioPorPagar ? (
           <p className="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/5 p-4 text-sm leading-6 text-amber-200">
-            El domicilio se confirma antes del despacho y se paga al recibir. No está incluido en el total de productos mostrado arriba.
+            El domicilio o transporte se paga al recibir. No está incluido en el total de productos mostrado arriba.
           </p>
         ) : null}
       </section>

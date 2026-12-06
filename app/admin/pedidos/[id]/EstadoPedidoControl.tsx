@@ -43,10 +43,11 @@ export default function EstadoPedidoControl({
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
   const [mensaje, setMensaje] = useState("");
-  const esContraentregaCali = metodoPago === "contraentrega" && envioZona === "CALI";
+  const esContraentrega = metodoPago === "contraentrega";
+  const esEntregaLocalCali = envioZona === "CALI";
   const siguiente = SIGUIENTE_ESTADO[estadoActual];
 
-  if (!pagoAprobado && !esContraentregaCali) {
+  if (!pagoAprobado && !esContraentrega) {
     return <p className="text-sm text-amber-300">Este pedido no puede avanzar porque su pago no está aprobado.</p>;
   }
 
@@ -56,7 +57,7 @@ export default function EstadoPedidoControl({
 
   async function ejecutarContraentrega(accion: "confirmar_entrega" | "cancelar") {
     const confirmacion = accion === "confirmar_entrega"
-      ? "¿Confirmas que el cliente recibió el pedido y pagó el valor de los productos? Esta acción registra el pago de la mercancía; el domicilio se controla por separado."
+      ? "¿Confirmas que el cliente recibió el pedido y pagó el valor de los productos? Esta acción registra el pago de la mercancía; el domicilio o transporte se controla por separado."
       : "¿Confirmas que deseas cancelar este pedido? Las unidades reservadas volverán al inventario.";
     if (!window.confirm(confirmacion)) return;
 
@@ -80,10 +81,14 @@ export default function EstadoPedidoControl({
     }
   }
 
-  if (esContraentregaCali && estadoActual === "enviado") {
+  if (esContraentrega && estadoActual === "enviado") {
     return (
       <div>
-        <p className="mb-4 text-sm text-amber-200">El pago de los productos sigue pendiente. Confírmalo cuando el domiciliario entregue el pedido y reciba ese efectivo. El domicilio se registra por separado.</p>
+        <p className="mb-4 text-sm text-amber-200">
+          {esEntregaLocalCali
+            ? "El pago de los productos sigue pendiente. Confírmalo cuando el domiciliario entregue el pedido y reciba ese efectivo. El domicilio se registra por separado."
+            : "El pago de los productos sigue pendiente. Confírmalo cuando la transportadora o el repartidor entregue el pedido y recaude el efectivo. El transporte se maneja por separado."}
+        </p>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => ejecutarContraentrega("confirmar_entrega")} disabled={cargando} className="rounded-xl bg-lime-400 px-5 py-3 text-sm font-black text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60">
             {cargando ? "Actualizando…" : "Confirmar productos y entrega"}
@@ -126,9 +131,9 @@ export default function EstadoPedidoControl({
   return (
     <div>
       <button type="button" onClick={avanzarEstado} disabled={cargando} className="rounded-xl bg-lime-400 px-5 py-3 text-sm font-black text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60">
-        {cargando ? "Actualizando…" : esContraentregaCali && siguiente.estado === "enviado" ? "Marcar como en reparto" : siguiente.etiqueta}
+        {cargando ? "Actualizando…" : esEntregaLocalCali && siguiente.estado === "enviado" ? "Marcar como en reparto" : siguiente.etiqueta}
       </button>
-      {esContraentregaCali && ["confirmado", "preparando"].includes(estadoActual) ? (
+      {esContraentrega && ["confirmado", "preparando"].includes(estadoActual) ? (
         <button type="button" onClick={() => ejecutarContraentrega("cancelar")} disabled={cargando} className="ml-3 rounded-xl border border-red-400/50 px-5 py-3 text-sm font-black text-red-300 transition hover:bg-red-500/10 disabled:cursor-wait disabled:opacity-60">Cancelar y devolver stock</button>
       ) : null}
       {mensaje ? <p role="status" className="mt-3 text-sm text-lime-300">{mensaje}</p> : null}

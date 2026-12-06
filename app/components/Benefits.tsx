@@ -15,9 +15,9 @@ const beneficios = [
     icono: "→",
   },
   {
-    titulo: "Contraentrega en Cali",
+    titulo: "Contraentrega en Colombia",
     descripcion:
-      "Si tu pedido se entrega en Cali, también puedes pagar los productos en efectivo al recibirlos.",
+      "Puedes pagar los productos en efectivo al recibirlos en Colombia. El domicilio o transporte se paga por separado.",
     icono: "$",
   },
 ];

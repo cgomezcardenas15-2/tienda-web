@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { calcularEnvio } from "../app/data/envios.ts";
+import {
+  calcularEnvio,
+  esContraentregaProductosDisponible,
+} from "../app/data/envios.ts";
 import { prepararPedido } from "../app/data/prepararPedido.ts";
 
 const MENSAJE_DOMICILIO_CALI =
@@ -64,6 +67,25 @@ test("fuera de Cali el transporte continúa pagándose al recibir", () => {
 test("sin departamento o ciudad no se habilita el envío", () => {
   assert.equal(calcularEnvio("", "Cali").disponible, false);
   assert.equal(calcularEnvio("Valle del Cauca", " ").disponible, false);
+});
+
+test("la contraentrega de productos queda disponible en Cali, Valle y el resto de Colombia", () => {
+  const destinos = [
+    calcularEnvio("Valle del Cauca", "Cali"),
+    calcularEnvio("Valle del Cauca", "Palmira"),
+    calcularEnvio("Bogotá, D.C.", "Bogotá, D.C."),
+  ];
+
+  for (const destino of destinos) {
+    assert.equal(esContraentregaProductosDisponible(destino), true);
+  }
+});
+
+test("la contraentrega no se ofrece mientras el destino esté incompleto", () => {
+  assert.equal(
+    esContraentregaProductosDisponible(calcularEnvio("", "Cali")),
+    false,
+  );
 });
 
 test("un pedido con domicilio por pagar solo suma los productos", () => {

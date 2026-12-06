@@ -1652,7 +1652,7 @@ export default function Products({
                 <div className="mt-4 grid gap-2 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-xs leading-5 text-white/55">
                   <p><span className="font-bold text-white/80">Pago seguro:</span> Wompi con tarjeta, PSE y medios disponibles.</p>
                   <p><span className="font-bold text-white/80">Entrega:</span> el domicilio o transporte se paga al recibir y no está incluido en el precio.</p>
-                  <p><span className="font-bold text-white/80">En Cali:</span> también puedes pagar los productos en efectivo contraentrega.</p>
+                  <p><span className="font-bold text-white/80">En Colombia:</span> también puedes pagar los productos en efectivo contraentrega.</p>
                 </div>
               </div>
             </div>

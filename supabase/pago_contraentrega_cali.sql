@@ -1,3 +1,5 @@
+-- Conservamos este nombre de archivo por historial. La configuración actual
+-- habilita contraentrega en las tres zonas de envío de Colombia.
 begin;
 
 alter table public.pedidos
@@ -50,8 +52,9 @@ begin
   if not found then
     raise exception 'El pedido no existe';
   end if;
-  if v_pedido.metodo_pago <> 'contraentrega' or upper(btrim(coalesce(v_pedido.envio_zona, ''))) <> 'CALI' then
-    raise exception 'La contraentrega solo está disponible en Cali';
+  if v_pedido.metodo_pago <> 'contraentrega'
+     or upper(btrim(coalesce(v_pedido.envio_zona, ''))) not in ('CALI', 'VALLE', 'NACIONAL') then
+    raise exception 'El pedido no es una contraentrega válida en Colombia';
   end if;
   if v_pedido.estado_pago = 'aprobado' or v_pedido.estado_pedido = 'entregado' then
     return jsonb_build_object('preparado', false, 'finalizado', true);
@@ -146,8 +149,9 @@ begin
   for update;
 
   if not found then raise exception 'El pedido no existe'; end if;
-  if v_pedido.metodo_pago <> 'contraentrega' or upper(btrim(coalesce(v_pedido.envio_zona, ''))) <> 'CALI' then
-    raise exception 'El pedido no es una contraentrega válida de Cali';
+  if v_pedido.metodo_pago <> 'contraentrega'
+     or upper(btrim(coalesce(v_pedido.envio_zona, ''))) not in ('CALI', 'VALLE', 'NACIONAL') then
+    raise exception 'El pedido no es una contraentrega válida en Colombia';
   end if;
   if v_pedido.estado_pago = 'aprobado' and v_pedido.estado_pedido = 'entregado' then
     return jsonb_build_object('procesado', false, 'duplicado', true);
@@ -211,8 +215,9 @@ begin
   for update;
 
   if not found then raise exception 'El pedido no existe'; end if;
-  if v_pedido.metodo_pago <> 'contraentrega' or upper(btrim(coalesce(v_pedido.envio_zona, ''))) <> 'CALI' then
-    raise exception 'El pedido no es una contraentrega válida de Cali';
+  if v_pedido.metodo_pago <> 'contraentrega'
+     or upper(btrim(coalesce(v_pedido.envio_zona, ''))) not in ('CALI', 'VALLE', 'NACIONAL') then
+    raise exception 'El pedido no es una contraentrega válida en Colombia';
   end if;
   if v_pedido.estado_pedido = 'cancelado' then
     return jsonb_build_object('cancelado', false, 'duplicado', true);

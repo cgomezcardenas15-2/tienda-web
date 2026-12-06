@@ -17,6 +17,7 @@ import {
 import {
   calcularEnvio,
   CONFIGURACION_ENVIOS_PREDETERMINADA,
+  esContraentregaProductosDisponible,
   type ConfiguracionEnvios,
 } from "../data/envios";
 
@@ -582,8 +583,12 @@ export default function CheckoutPage() {
     validacionServidor?.totales?.total ??
     subtotal + valorEnvio;
 
-  const contraentregaDisponible =
-    (validacionServidor?.envio?.zona ?? resultadoEnvio.zona) === "CALI";
+  const contraentregaDisponible = validacionServidor?.envio
+    ? esContraentregaProductosDisponible({
+        disponible: true,
+        zona: validacionServidor.envio.zona,
+      })
+    : esContraentregaProductosDisponible(resultadoEnvio);
 
   /*
   |--------------------------------------------------------------------------
@@ -1323,10 +1328,6 @@ export default function CheckoutPage() {
         construirPedidoPreparado(
           resultado
         );
-
-      if (resultado.envio.zona !== "CALI" && metodoPago === "contraentrega") {
-        setMetodoPago("wompi");
-      }
 
       setValidacionServidor(
         resultado
@@ -2309,8 +2310,8 @@ export default function CheckoutPage() {
 
                   <p className="mt-2 text-sm leading-6 text-white/40">
                     {contraentregaDisponible
-                      ? "Para entregas en Cali puedes pagar los productos en efectivo al domiciliario o en línea con Wompi. El domicilio se paga por separado al recibir."
-                      : "El pago de los productos se procesa de forma segura mediante Wompi. El transporte se paga al recibir."}
+                      ? "Para entregas en Colombia puedes pagar los productos en efectivo al recibir o en línea con Wompi. El domicilio o transporte se paga por separado al recibir y no está incluido en el total."
+                      : "Selecciona el departamento y la ciudad para ver los medios de pago disponibles."}
                   </p>
 
                   <div className="mt-6 grid gap-3">
@@ -2325,7 +2326,7 @@ export default function CheckoutPage() {
                       />
                       <span>
                         <span className="block text-sm font-semibold">Pagar en línea con Wompi</span>
-                        <span className="mt-1 block text-sm leading-6 text-white/40">Pago seguro con tarjeta, PSE u otros medios disponibles en Wompi. El domicilio no se cobra en línea.</span>
+                        <span className="mt-1 block text-sm leading-6 text-white/40">Pago seguro con tarjeta, PSE u otros medios disponibles en Wompi. El domicilio o transporte no se cobra en línea.</span>
                       </span>
                     </label>
 
@@ -2341,7 +2342,7 @@ export default function CheckoutPage() {
                         />
                         <span>
                           <span className="block text-sm font-semibold">Pagar en efectivo contraentrega</span>
-                          <span className="mt-1 block text-sm leading-6 text-white/40">Paga en efectivo el valor de los productos. El domicilio se cobra por separado al recibir.</span>
+                          <span className="mt-1 block text-sm leading-6 text-white/40">Paga en efectivo el valor de los productos al recibir. El domicilio o transporte se cobra por separado y no está incluido en este total.</span>
                         </span>
                       </label>
                     ) : null}
@@ -2732,8 +2733,8 @@ export default function CheckoutPage() {
 
                         <p className="mt-2 text-xs leading-5 text-white/35">
                           {metodoPago === "contraentrega"
-                            ? "La información ya fue validada. Al confirmar, reservaremos los productos. Pagarás en efectivo los productos y, por separado, el domicilio al recibir el pedido en Cali."
-                            : "La información ya fue validada. Al continuar, Wompi cobrará únicamente los productos. El domicilio se paga al recibir."}
+                            ? "La información ya fue validada. Al confirmar, reservaremos los productos. Pagarás en efectivo los productos y, por separado, el domicilio o transporte al recibir."
+                            : "La información ya fue validada. Al continuar, Wompi cobrará únicamente los productos. El domicilio o transporte se paga al recibir."}
                         </p>
                       </div>
 

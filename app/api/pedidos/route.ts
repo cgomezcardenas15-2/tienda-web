@@ -607,16 +607,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (metodoPago === "contraentrega" && resultadoEnvio.zona !== "CALI") {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "El pago en efectivo contraentrega está disponible únicamente para entregas en Cali.",
-        },
-        { status: 409 }
-      );
-    }
-
     const costoEnvio =
       resultadoEnvio.valor;
 

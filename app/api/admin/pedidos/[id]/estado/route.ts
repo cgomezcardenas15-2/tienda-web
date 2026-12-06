@@ -35,12 +35,13 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     return NextResponse.json({ error: "No fue posible consultar el pedido." }, { status: 500 });
   }
   if (!pedido) return NextResponse.json({ error: "Pedido no encontrado." }, { status: 404 });
-  const esContraentregaCali = pedido.metodo_pago === "contraentrega" && pedido.envio_zona === "CALI";
-  if (pedido.estado_pago !== "aprobado" && !esContraentregaCali) {
+  const esContraentrega = pedido.metodo_pago === "contraentrega";
+  const esEntregaLocalCali = pedido.envio_zona === "CALI";
+  if (pedido.estado_pago !== "aprobado" && !esContraentrega) {
     return NextResponse.json({ error: "Solo los pedidos con pago aprobado pueden avanzar." }, { status: 409 });
   }
 
-  if (esContraentregaCali && estadoSolicitado === "entregado") {
+  if (esContraentrega && estadoSolicitado === "entregado") {
     return NextResponse.json(
       { error: "Confirma el efectivo recibido para completar esta contraentrega." },
       { status: 409 }
@@ -51,7 +52,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   if (!siguientePermitido || estadoSolicitado !== siguientePermitido) {
     return NextResponse.json({ error: "Ese cambio de estado no está permitido." }, { status: 409 });
   }
-  if (estadoSolicitado === "enviado" && !esContraentregaCali && (!pedido.envio_transportadora || !pedido.envio_numero_guia)) {
+  if (estadoSolicitado === "enviado" && !esEntregaLocalCali && (!pedido.envio_transportadora || !pedido.envio_numero_guia)) {
     return NextResponse.json({ error: "Guarda primero la transportadora y el número de guía." }, { status: 409 });
   }
 
@@ -71,7 +72,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     return NextResponse.json({ error: "El pedido cambió mientras lo estabas revisando. Actualiza la página." }, { status: 409 });
   }
 
-  const notificacion = estadoSolicitado === "enviado" && !esContraentregaCali
+  const notificacion = estadoSolicitado === "enviado" && !esEntregaLocalCali
     ? await notificarEnvioPorCorreo(pedido)
     : null;
 

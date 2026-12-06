@@ -35,7 +35,7 @@ const DINERO = new Intl.NumberFormat("es-CO", {
 
 const ESTADOS: Record<string, { titulo: string; descripcion: string; paso: number }> = {
   pendiente_pago: { titulo: "Esperando confirmación del pago", descripcion: "El pedido todavía no tiene un pago aprobado.", paso: 0 },
-  confirmado: { titulo: "Pedido contraentrega confirmado", descripcion: "Reservamos tus productos. Al recibir, pagarás en efectivo el valor de los productos y el domicilio por separado.", paso: 1 },
+  confirmado: { titulo: "Pedido contraentrega confirmado", descripcion: "Reservamos tus productos. Al recibir, pagarás en efectivo el valor de los productos y el domicilio o transporte por separado.", paso: 1 },
   pagado: { titulo: "Pago aprobado", descripcion: "Recibimos el pago y pronto comenzaremos la preparación.", paso: 1 },
   preparando: { titulo: "Preparando tu pedido", descripcion: "Estamos organizando los productos para entregarlos a la transportadora.", paso: 2 },
   enviado: { titulo: "Pedido enviado", descripcion: "Tu pedido ya está en camino.", paso: 3 },
@@ -104,7 +104,7 @@ export default function ConsultaPedido() {
             <div>
               <dt className="text-white/35">{pedido.envio.pagoAlRecibir ? "Total de productos" : "Total"}</dt>
               <dd className="mt-1 text-xl font-black text-[#82f000]">{DINERO.format(pedido.total)}</dd>
-              {pedido.envio.pagoAlRecibir && <p className="mt-2 text-xs leading-5 text-amber-200/80">El domicilio no está incluido en este valor.</p>}
+              {pedido.envio.pagoAlRecibir && <p className="mt-2 text-xs leading-5 text-amber-200/80">El domicilio o transporte no está incluido en este valor.</p>}
             </div>
           </dl>
         </article>
@@ -124,12 +124,12 @@ export default function ConsultaPedido() {
                 <>
                   <p className="mt-2 text-xl font-black text-white">{DINERO.format(pedido.envio.valorConfirmado)}</p>
                   <p className={`mt-2 text-xs font-bold ${pedido.envio.pagoRecibido ? "text-[#82f000]" : "text-amber-200"}`}>
-                    {pedido.envio.pagoRecibido ? "Pago del domicilio recibido" : "Págalo al momento de recibir el pedido"}
+                    {pedido.envio.pagoRecibido ? "Pago de la entrega recibido" : "Págalo al momento de recibir el pedido"}
                   </p>
                   <p className="mt-2 text-xs leading-5 text-white/50">Este valor es independiente del total de productos.</p>
                 </>
               ) : (
-                <p className="mt-1 text-xs leading-5 text-white/55">{pedido.envio.mensaje || "El valor del domicilio se confirmará antes del despacho y se paga al recibir el pedido."}</p>
+                <p className="mt-1 text-xs leading-5 text-white/55">{pedido.envio.mensaje || "El valor del domicilio o transporte se paga al recibir el pedido."}</p>
               )}
             </div>
           )}

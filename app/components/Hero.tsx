@@ -78,7 +78,7 @@ export default function Hero() {
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-7 gap-y-2 px-4 py-4 text-xs font-semibold text-white/65 sm:px-6 sm:text-sm lg:px-10">
           <span><b className="mr-2 text-[#82f000]">✓</b>Pago seguro con Wompi</span>
           <span><b className="mr-2 text-[#82f000]">✓</b>Envío pagado al recibir</span>
-          <span><b className="mr-2 text-[#82f000]">✓</b>Contraentrega disponible en Cali</span>
+          <span><b className="mr-2 text-[#82f000]">✓</b>Contraentrega disponible en Colombia</span>
         </div>
       </div>
     </section>

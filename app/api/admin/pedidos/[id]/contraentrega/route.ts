@@ -31,7 +31,7 @@ export async function POST(
   if (error) {
     console.error(`Error ejecutando ${funcion}:`, { code: error.code, message: error.message });
     const mensaje = error.message.includes("debe estar en reparto")
-      ? "Marca primero el pedido como en reparto."
+      ? "Marca primero el pedido como enviado o en reparto."
       : error.message.includes("ya cobrado")
         ? "Este pedido ya fue cobrado y no puede cancelarse."
         : "No fue posible actualizar el pedido contraentrega.";

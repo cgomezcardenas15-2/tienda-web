@@ -24,6 +24,20 @@ export const CONFIGURACION_ENVIOS_PREDETERMINADA: ConfiguracionEnvios = {
   envioGratisDesde: 0,
 };
 
+const ZONAS_CONTRAENTREGA_COLOMBIA = new Set<string>([
+  "CALI",
+  "VALLE",
+  "NACIONAL",
+]);
+
+export function esContraentregaProductosDisponible(
+  envio: { disponible: boolean; zona: string | null },
+) {
+  return envio.disponible
+    && envio.zona !== null
+    && ZONAS_CONTRAENTREGA_COLOMBIA.has(envio.zona);
+}
+
 /*
 |--------------------------------------------------------------------------
 | NORMALIZAR TEXTO
