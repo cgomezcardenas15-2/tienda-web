@@ -2,7 +2,12 @@ import "server-only";
 
 import { supabaseAdmin } from "@/app/lib/supabaseAdmin";
 
-type TipoAlerta = "pago_aprobado" | "pago_rechazado" | "diferencia_pago" | "stock_bajo";
+type TipoAlerta =
+  | "pedido_pendiente"
+  | "pago_aprobado"
+  | "pago_rechazado"
+  | "diferencia_pago"
+  | "stock_bajo";
 
 type ResultadoAlerta = {
   configurado: boolean;

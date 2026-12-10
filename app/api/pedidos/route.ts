@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
 import { supabaseAdmin } from "@/app/lib/supabaseAdmin";
 
@@ -11,6 +11,7 @@ import {
   validarCompraMinima,
 } from "@/app/lib/configuracionTienda";
 import { ErrorValidacionProductos, validarLineasProducto } from "@/app/lib/validarLineasProducto";
+import { enviarAlertaWhatsAppAdmin } from "@/app/lib/alertasWhatsApp";
 
 /*
 |--------------------------------------------------------------------------
@@ -958,6 +959,33 @@ export async function POST(request: Request) {
         { ok: false, error: "Una de las unidades acaba de agotarse. Actualiza el carrito e inténtalo nuevamente." },
         { status: 409 }
       );
+    }
+
+    if (metodoPago === "wompi") {
+      after(async () => {
+        try {
+          const totalFormateado = new Intl.NumberFormat("es-CO", {
+            style: "currency",
+            currency: "COP",
+            maximumFractionDigits: 0,
+          }).format(totalCalculado);
+
+          await enviarAlertaWhatsAppAdmin(
+            "pedido_pendiente",
+            pedidoCreado.id,
+            "Nuevo pedido pendiente de pago",
+            `Pedido ${pedidoCreado.numero_pedido} por ${totalFormateado} para ${entregaCiudad.trim()}. Aún no tiene un pago aprobado en Wompi.`
+          );
+        } catch (errorAlerta) {
+          console.error("No fue posible procesar la alerta del pedido pendiente", {
+            pedidoId: pedidoCreado.id,
+            error:
+              errorAlerta instanceof Error
+                ? errorAlerta.message
+                : "Error desconocido",
+          });
+        }
+      });
     }
 
     /*
