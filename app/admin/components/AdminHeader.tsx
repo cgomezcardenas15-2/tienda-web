@@ -10,6 +10,7 @@ const enlaces = [
   ["/admin/compras", "Compras"],
   ["/admin/comisiones", "Comisiones"],
   ["/admin/productos", "Productos"],
+  ["/admin/catalogos", "Catálogos"],
   ["/admin/categorias", "Categorías"],
   ["/admin/inventario", "Inventario"],
   ["/admin/envios", "Envíos"],
