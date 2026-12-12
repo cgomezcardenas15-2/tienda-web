@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { puedeEditarEnvioPedido } from "@/app/lib/envioPedido";
 
 type EnvioInicial = {
   transportadora: string;
@@ -10,12 +11,24 @@ type EnvioInicial = {
   urlSeguimiento: string;
 };
 
-export default function EnvioPedidoForm({ pedidoId, estadoPedido, inicial }: { pedidoId: string; estadoPedido: string; inicial: EnvioInicial }) {
+export default function EnvioPedidoForm({
+  pedidoId,
+  estadoPago,
+  estadoPedido,
+  metodoPago,
+  inicial,
+}: {
+  pedidoId: string;
+  estadoPago: string;
+  estadoPedido: string;
+  metodoPago: string;
+  inicial: EnvioInicial;
+}) {
   const router = useRouter();
   const [guardando, setGuardando] = useState(false);
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
-  const editable = ["preparando", "enviado"].includes(estadoPedido);
+  const editable = puedeEditarEnvioPedido({ estadoPago, estadoPedido, metodoPago });
 
   async function guardar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,13 +68,14 @@ export default function EnvioPedidoForm({ pedidoId, estadoPedido, inicial }: { p
         <input name="servicio" defaultValue={inicial.servicio} disabled={!editable} maxLength={80} placeholder="Ej. Envío nacional" className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-lime-400 disabled:opacity-60" />
       </label>
       <label className="text-sm font-semibold text-zinc-300">Número de guía
-        <input name="numeroGuia" defaultValue={inicial.numeroGuia} disabled={!editable} required maxLength={120} placeholder="Número suministrado por la transportadora" className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-lime-400 disabled:opacity-60" />
+        <input name="numeroGuia" defaultValue={inicial.numeroGuia} disabled={!editable} maxLength={120} placeholder="Puedes completarlo cuando recibas la guía" className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-lime-400 disabled:opacity-60" />
       </label>
       <label className="text-sm font-semibold text-zinc-300">Enlace de seguimiento
         <input name="urlSeguimiento" type="url" defaultValue={inicial.urlSeguimiento} disabled={!editable} maxLength={500} placeholder="https://..." className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-lime-400 disabled:opacity-60" />
       </label>
       <div className="md:col-span-2">
-        {editable ? <button type="submit" disabled={guardando} className="rounded-xl border border-lime-400 px-5 py-3 text-sm font-black text-lime-300 transition hover:bg-lime-400 hover:text-black disabled:cursor-wait disabled:opacity-60">{guardando ? "Guardando…" : "Guardar información de envío"}</button> : <p className="text-sm text-zinc-500">La información logística solo puede editarse mientras el pedido está preparando o enviado.</p>}
+        {editable ? <p className="mb-3 text-sm leading-6 text-zinc-400">Puedes guardar primero la transportadora y completar la guía después. Ambos datos serán obligatorios antes de marcar el pedido como enviado.</p> : null}
+        {editable ? <button type="submit" disabled={guardando} className="rounded-xl border border-lime-400 px-5 py-3 text-sm font-black text-lime-300 transition hover:bg-lime-400 hover:text-black disabled:cursor-wait disabled:opacity-60">{guardando ? "Guardando…" : "Guardar información de envío"}</button> : <p className="text-sm text-zinc-500">La información logística se habilita cuando el pedido queda confirmado o pagado y todavía no ha sido entregado.</p>}
         {mensaje ? <p role="status" className="mt-3 text-sm text-lime-300">{mensaje}</p> : null}
         {error ? <p role="alert" className="mt-3 text-sm text-red-300">{error}</p> : null}
       </div>

@@ -136,7 +136,7 @@ export default async function PedidoDetallePage({ params }: { params: Promise<{ 
           <p className="text-xs font-black uppercase tracking-[0.2em] text-lime-400">Logística</p>
           <h2 className="mt-2 text-xl font-black">Información de envío</h2>
           <p className="mt-2 text-sm text-zinc-400">Guarda la guía antes de marcar el pedido como enviado.</p>
-          <EnvioPedidoForm pedidoId={pedido.id} estadoPedido={pedido.estado_pedido} inicial={{ transportadora: pedido.envio_transportadora || "", servicio: pedido.envio_servicio || "", numeroGuia: pedido.envio_numero_guia || "", urlSeguimiento: pedido.envio_url_seguimiento || "" }} />
+          <EnvioPedidoForm pedidoId={pedido.id} estadoPago={pedido.estado_pago} estadoPedido={pedido.estado_pedido} metodoPago={pedido.metodo_pago || "wompi"} inicial={{ transportadora: pedido.envio_transportadora || "", servicio: pedido.envio_servicio || "", numeroGuia: pedido.envio_numero_guia || "", urlSeguimiento: pedido.envio_url_seguimiento || "" }} />
           <NotificacionEnvioControl pedidoId={pedido.id} estadoPedido={pedido.estado_pedido} notificadoEn={pedido.envio_notificado_email_en || null} />
         </section>
       )}
