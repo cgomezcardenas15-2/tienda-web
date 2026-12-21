@@ -1186,7 +1186,9 @@ export default function Products({
           errorProductos === "" &&
           productos.length > 0 && (
             <>
-              <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              <div
+                className={`grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 sm:gap-5 ${inicio ? "lg:grid-cols-3 2xl:grid-cols-4" : "lg:grid-cols-4"}`}
+              >
                 {productos.map((producto) => {
                   const opciones = variantes[producto.id] ?? [];
                   const variante = opciones.find(
@@ -1237,17 +1239,9 @@ export default function Products({
                     >
                       {/* Imagen */}
 
-                      <div className={`relative isolate flex items-center justify-center overflow-hidden border-b border-white/[0.07] bg-gradient-to-br from-white/[0.055] to-transparent ${inicio ? "h-60 sm:h-64" : "h-52 sm:h-56"}`}>
-                        {inicio && imagenVisible ? (
-                          <>
-                            <div
-                              aria-hidden="true"
-                              className="absolute inset-0 scale-110 bg-cover bg-center opacity-35 blur-2xl saturate-75"
-                              style={{ backgroundImage: `url(${JSON.stringify(imagenVisible)})` }}
-                            />
-                            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35" />
-                          </>
-                        ) : null}
+                      <div
+                        className={`relative flex items-center justify-center overflow-hidden border-b border-white/[0.07] ${inicio ? "h-72 bg-[#e9e8e2] sm:h-80" : "h-52 bg-gradient-to-br from-white/[0.055] to-transparent sm:h-56"}`}
+                      >
                         {etiqueta !==
                           "" && (
                           <span
@@ -1276,7 +1270,7 @@ export default function Products({
                               alt={producto.nombre}
                               loading="lazy"
                               decoding="async"
-                              className={`relative z-[1] h-full w-full object-contain transition duration-300 group-hover:scale-[1.03] ${inicio ? "p-3 drop-shadow-[0_14px_24px_rgba(0,0,0,0.42)] sm:p-4" : "p-6"}`}
+                              className={`h-full w-full object-contain transition duration-300 group-hover:scale-[1.02] ${inicio ? "p-2 sm:p-3" : "p-6"}`}
                             />
                             <button
                               type="button"
