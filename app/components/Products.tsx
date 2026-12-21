@@ -1247,8 +1247,12 @@ export default function Products({
                           <span
                             className={
                               producto.en_oferta
-                                ? "absolute left-4 top-4 z-10 rounded-full bg-orange-500/15 px-3 py-1.5 text-[11px] font-bold text-orange-400"
-                                : "absolute left-4 top-4 z-10 rounded-full bg-[#82f000]/10 px-3 py-1.5 text-[11px] font-bold text-[#9cff35]"
+                                ? inicio
+                                  ? "absolute left-4 top-4 z-10 rounded-full bg-[#17130d] px-3 py-1.5 text-[11px] font-bold text-orange-300 shadow-md ring-1 ring-orange-400/50"
+                                  : "absolute left-4 top-4 z-10 rounded-full bg-orange-500/15 px-3 py-1.5 text-[11px] font-bold text-orange-400"
+                                : inicio
+                                  ? "absolute left-4 top-4 z-10 rounded-full bg-[#11170b] px-3 py-1.5 text-[11px] font-bold text-[#a3ff1f] shadow-md ring-1 ring-[#82f000]/55"
+                                  : "absolute left-4 top-4 z-10 rounded-full bg-[#82f000]/10 px-3 py-1.5 text-[11px] font-bold text-[#9cff35]"
                             }
                           >
                             {
