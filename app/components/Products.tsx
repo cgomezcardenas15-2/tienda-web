@@ -1053,7 +1053,7 @@ export default function Products({
   return (
     <section
       id="productos"
-      className="relative scroll-mt-40 overflow-hidden bg-[#080a08] px-4 py-12 text-white sm:px-6 sm:py-16 lg:py-20"
+      className={`relative scroll-mt-40 overflow-hidden bg-[#080a08] px-4 text-white ${inicio ? "py-10 sm:px-6 sm:py-12 lg:py-14" : "py-12 sm:px-6 sm:py-16 lg:py-20"}`}
     >
       {/* Iluminación decorativa */}
 
@@ -1064,7 +1064,7 @@ export default function Products({
       <div className="relative mx-auto max-w-7xl">
         {/* Encabezado */}
 
-        <div className="mb-8 sm:mb-12">
+        <div className={inicio ? "mb-7 sm:mb-9" : "mb-8 sm:mb-12"}>
           <div>
             <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#82f000]">
               {busqueda
@@ -1233,18 +1233,28 @@ export default function Products({
                         evento.preventDefault();
                         abrirVistaRapida(producto);
                       }}
-                      className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-[#82f000]/45 hover:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-[#82f000]/70"
+                      className={`group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-[#82f000]/45 hover:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-[#82f000]/70 ${inicio ? "flex h-full flex-col shadow-lg shadow-black/15" : ""}`}
                     >
                       {/* Imagen */}
 
-                      <div className="relative flex h-52 items-center justify-center border-b border-white/[0.07] bg-gradient-to-br from-white/[0.055] to-transparent sm:h-56">
+                      <div className={`relative isolate flex items-center justify-center overflow-hidden border-b border-white/[0.07] bg-gradient-to-br from-white/[0.055] to-transparent ${inicio ? "h-60 sm:h-64" : "h-52 sm:h-56"}`}>
+                        {inicio && imagenVisible ? (
+                          <>
+                            <div
+                              aria-hidden="true"
+                              className="absolute inset-0 scale-110 bg-cover bg-center opacity-35 blur-2xl saturate-75"
+                              style={{ backgroundImage: `url(${JSON.stringify(imagenVisible)})` }}
+                            />
+                            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35" />
+                          </>
+                        ) : null}
                         {etiqueta !==
                           "" && (
                           <span
                             className={
                               producto.en_oferta
-                                ? "absolute left-4 top-4 rounded-full bg-orange-500/15 px-3 py-1.5 text-[11px] font-bold text-orange-400"
-                                : "absolute left-4 top-4 rounded-full bg-[#82f000]/10 px-3 py-1.5 text-[11px] font-bold text-[#9cff35]"
+                                ? "absolute left-4 top-4 z-10 rounded-full bg-orange-500/15 px-3 py-1.5 text-[11px] font-bold text-orange-400"
+                                : "absolute left-4 top-4 z-10 rounded-full bg-[#82f000]/10 px-3 py-1.5 text-[11px] font-bold text-[#9cff35]"
                             }
                           >
                             {
@@ -1254,7 +1264,7 @@ export default function Products({
                         )}
 
                         {sinStock && (
-                          <span className="absolute bottom-4 left-4 rounded-full bg-red-500/15 px-3 py-1.5 text-[11px] font-bold text-red-300">
+                          <span className="absolute bottom-4 left-4 z-10 rounded-full bg-red-500/15 px-3 py-1.5 text-[11px] font-bold text-red-300">
                             Agotado
                           </span>
                         )}
@@ -1266,7 +1276,7 @@ export default function Products({
                               alt={producto.nombre}
                               loading="lazy"
                               decoding="async"
-                              className="h-full w-full object-contain p-6 transition duration-300 group-hover:scale-[1.03]"
+                              className={`relative z-[1] h-full w-full object-contain transition duration-300 group-hover:scale-[1.03] ${inicio ? "p-3 drop-shadow-[0_14px_24px_rgba(0,0,0,0.42)] sm:p-4" : "p-6"}`}
                             />
                             <button
                               type="button"
@@ -1292,14 +1302,14 @@ export default function Products({
 
                       {/* Información */}
 
-                      <div className="p-4 sm:p-5">
+                      <div className={`p-4 sm:p-5 ${inicio ? "flex flex-1 flex-col" : ""}`}>
                         <p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#82f000]/70">
                           {
                             producto.categoria
                           }
                         </p>
 
-                        <h3 className="mt-2 min-h-[52px] text-lg font-semibold leading-6">
+                        <h3 className={`mt-2 text-lg font-semibold leading-6 ${inicio ? "min-h-[48px]" : "min-h-[52px]"}`}>
                           {
                             producto.nombre
                           }

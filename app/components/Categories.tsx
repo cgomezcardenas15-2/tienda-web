@@ -109,7 +109,7 @@ export default function Categories() {
   return (
     <section
       id="categorias"
-      className="scroll-mt-40 border-b border-white/[0.07] bg-[#0b0d0b] px-4 py-12 text-white sm:px-6 sm:py-16 lg:py-20"
+      className="scroll-mt-40 border-b border-white/[0.07] bg-[#0b0d0b] px-4 py-10 text-white sm:px-6 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-7 flex flex-col gap-4 sm:mb-9 md:flex-row md:items-end md:justify-between">
@@ -151,7 +151,7 @@ export default function Categories() {
                 <div
                   role="img"
                   aria-label={`Producto de ${categoria.nombre}`}
-                  className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-[1.035]"
+                  className="absolute inset-0 bg-cover bg-center opacity-75 brightness-75 saturate-[0.72] transition duration-500 group-hover:scale-[1.035] group-hover:opacity-90 group-hover:saturate-100"
                   style={{ backgroundImage: `url(${JSON.stringify(categoria.imagen)})` }}
                 />
               ) : (
@@ -160,7 +160,7 @@ export default function Categories() {
                 </div>
               )}
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/25" />
 
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                 <div className="mb-2 flex items-center justify-between gap-3">
