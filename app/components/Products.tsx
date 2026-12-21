@@ -1270,7 +1270,7 @@ export default function Products({
                               alt={producto.nombre}
                               loading="lazy"
                               decoding="async"
-                              className={`h-full w-full object-contain transition duration-300 group-hover:scale-[1.02] ${inicio ? "p-2 sm:p-3" : "p-6"}`}
+                              className={`object-contain transition duration-300 group-hover:scale-[1.02] ${inicio ? "h-[76%] w-[76%]" : "h-full w-full p-6"}`}
                             />
                             <button
                               type="button"
