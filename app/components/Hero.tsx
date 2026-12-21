@@ -5,8 +5,7 @@ const categorias = ["Motos", "Hogar", "Moda", "Piñatería", "Cacharrería"];
 export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-white/10 bg-[#070907] text-white">
-      <div className="pointer-events-none absolute -right-32 -top-48 h-[560px] w-[560px] rounded-full bg-[#82f000]/[0.06] blur-3xl" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] border-l border-white/[0.05] bg-white/[0.012] lg:block" />
+      <div className="pointer-events-none absolute -right-24 -top-36 h-[500px] w-[500px] rounded-full bg-[#82f000]/[0.045] blur-3xl" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[500px] lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-16">
         <div className="max-w-3xl">
@@ -53,24 +52,42 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative hidden min-h-[350px] items-center justify-center lg:flex">
-          <div className="absolute h-72 w-72 rounded-full border border-[#82f000]/20" />
-          <div className="absolute h-56 w-56 rounded-full border border-white/[0.07]" />
+        <div className="relative hidden min-h-[360px] w-full max-w-[430px] items-center justify-self-end lg:flex">
+          <div className="absolute inset-0 rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_50%_40%,rgba(130,240,0,0.1),transparent_48%),linear-gradient(145deg,#121711,#090b09_68%)] shadow-[0_28px_80px_rgba(0,0,0,0.32)]" />
 
-          <div className="relative flex h-44 w-44 items-center justify-center rounded-[2rem] border border-white/10 bg-[#101310] shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
-            <Image
-              src="/nova-symbol.webp"
-              alt="Símbolo de NOVA"
-              width={112}
-              height={112}
-              priority
-              className="h-28 w-28 object-contain"
-            />
+          <div className="relative z-10 flex w-full flex-col items-center px-8 py-9 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white/45">
+              NOVA · TU TIENDA ONLINE
+            </p>
+
+            <div className="mt-8 flex h-32 w-32 items-center justify-center rounded-[1.75rem] border border-white/10 bg-black/20">
+              <Image
+                src="/nova-symbol.webp"
+                alt="Símbolo de NOVA"
+                width={96}
+                height={96}
+                priority
+                className="h-24 w-24 object-contain"
+              />
+            </div>
+
+            <p className="mt-6 text-3xl font-black tracking-[0.18em] text-white">
+              NOVA
+            </p>
+            <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-[#82f000]">
+              Todo lo que necesitas
+            </p>
+
+            <div className="mt-8 flex items-center gap-3 text-xs font-semibold text-white/50">
+              <span>Hogar</span>
+              <span className="text-[#82f000]">·</span>
+              <span>Moto</span>
+              <span className="text-[#82f000]">·</span>
+              <span>Moda</span>
+              <span className="text-[#82f000]">·</span>
+              <span>Más</span>
+            </div>
           </div>
-
-          <p className="absolute bottom-7 text-center text-xs font-black uppercase tracking-[0.3em] text-white/35">
-            Todo lo que necesitas
-          </p>
         </div>
       </div>
 
